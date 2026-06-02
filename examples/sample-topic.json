@@ -1,0 +1,35 @@
+{
+  "id": "user-authentication",
+  "title": "User Authentication Feature",
+  "branch": "feature/user-auth",
+  "base_branch": "main",
+  "status": "active",
+  "created_at": "2026-06-01T10:00:00Z",
+  "last_active": "2026-06-01T14:30:00Z",
+  "description": "Implement JWT-based user authentication with login, signup, and token refresh",
+  "progress": [
+    "Created login API endpoint at /api/auth/login",
+    "Added JWT middleware for protected routes",
+    "Built signup form in frontend"
+  ],
+  "todos": [
+    { "text": "Add refresh token logic", "done": false },
+    { "text": "Write unit tests for auth middleware", "done": false },
+    { "text": "Add password reset flow", "done": false }
+  ],
+  "key_files": [
+    "services/auth-service/src/routes/login.ts",
+    "services/auth-service/src/middleware/jwt.ts",
+    "awm_frontend/src/pages/Login.tsx",
+    "awm_frontend/src/hooks/useAuth.ts"
+  ],
+  "notes": "Using bcrypt for password hashing. JWT secret is in .env. Token expiry is 15 minutes with 7-day refresh token.",
+  "deploy_notes": "Deploy auth-service first, then frontend. Needs AUTH_JWT_SECRET env var in staging.",
+  "pr": {
+    "url": "https://github.com/org/repo/pull/42",
+    "number": 42,
+    "status": "open",
+    "reviewers": ["teammate1"],
+    "created_at": "2026-06-01T14:00:00Z"
+  }
+}

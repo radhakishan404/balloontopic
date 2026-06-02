@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-06-02
+
+### Added
+
+- Initial BalloonTopic skill for Cursor, Claude Code, and Codex
+- Topic lifecycle workflows: create, switch, list, show, update, pause, done, delete
+- `scripts/bt.sh` helper for init, list, show, search, and active topic lookup
+- Topic JSON schema documented in `reference.md`
+- Example topic file in `examples/sample-topic.json`
