@@ -8,3 +8,6 @@ Thumbs.db
 
 # Local topic data (created inside projects that use BalloonTopic)
 .balloontopic/
+
+# Generated source captures (PNG assets are committed)
+assets/*.txt

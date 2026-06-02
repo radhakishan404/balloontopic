@@ -1,14 +1,35 @@
 # BalloonTopic
 
-**Persistent context for multi-feature development with AI coding agents.**
+<p align="center">
+  <img src="assets/social-preview.png" alt="BalloonTopic — persistent context for multi-feature AI development" width="100%" />
+</p>
 
-Stop re-explaining your feature every time you switch branches, fix a bug, or open a new chat. BalloonTopic saves each feature or bug as a **topic** — a local JSON file with branch, progress, key files, deploy notes, and PR details. When you switch back, your agent reads the topic and picks up exactly where you left off.
+<p align="center">
+  <strong>Persistent context for multi-feature development with AI coding agents.</strong><br/>
+  Stop re-explaining your feature every time you switch branches, fix a bug, or open a new chat.
+</p>
 
-Created by [Radhakishan Jangid](https://github.com/radhakishan404) after hitting the same wall while juggling multiple features across backend and frontend repos.
+<p align="center">
+  <a href="https://github.com/radhakishan404/balloontopic/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
+  <a href="https://github.com/radhakishan404/balloontopic/stargazers"><img src="https://img.shields.io/github/stars/radhakishan404/balloontopic?style=social" alt="GitHub stars" /></a>
+  <a href="https://github.com/radhakishan404"><img src="https://img.shields.io/badge/by-radhakishan404-181717?logo=github&logoColor=white" alt="Author" /></a>
+</p>
+
+<p align="center">
+  Works with <strong>Cursor</strong> · <strong>Claude Code</strong> · <strong>Codex</strong>
+</p>
 
 ---
 
-## Why this exists
+BalloonTopic saves each feature or bug as a **topic** — a local JSON file with branch, progress, key files, deploy notes, and PR details. When you switch back, your agent reads the topic and picks up exactly where you left off.
+
+Created by [Radhakishan Jangid](https://github.com/radhakishan404) after hitting the same wall while juggling multiple features across backend and frontend repos.
+
+> **Read the story:** [Why I Built BalloonTopic](docs/WHY.md)
+
+---
+
+## The problem
 
 If you work on monorepos or multi-service apps, you probably know this loop:
 
@@ -28,6 +49,30 @@ It does not replace git. It gives your AI agent a durable, structured memory lay
 
 ---
 
+## See it in action
+
+### List all your topics
+
+<p align="center">
+  <img src="assets/demo-list.png" alt="Terminal showing bt.sh list with three active topics" width="92%" />
+</p>
+
+### Inspect a topic's full context
+
+<p align="center">
+  <img src="assets/demo-show.png" alt="Terminal showing bt.sh show user-auth topic details" width="92%" />
+</p>
+
+### Switch back — agent remembers everything
+
+<p align="center">
+  <img src="assets/demo-switch.png" alt="Cursor agent chat restoring full context after bt switch user-auth" width="92%" />
+</p>
+
+No re-explaining. No digging through old chats. The topic file is the source of truth.
+
+---
+
 ## What BalloonTopic remembers
 
 Each topic stores:
@@ -44,6 +89,8 @@ Each topic stores:
 | `pr` | PR URL, number, status, reviewers |
 
 Topics live in your project at `.balloontopic/topics/<id>.json` (gitignored). The skill itself installs once globally.
+
+See [reference.md](reference.md) for the full JSON schema and [examples/sample-topic.json](examples/sample-topic.json) for a real example.
 
 ---
 
@@ -82,12 +129,12 @@ bash ~/.cursor/skills/balloontopic/scripts/bt.sh init
 ### 3. Use it in chat
 
 ```
-/bt create          Start a new feature topic
-/bt list            See all topics
-/bt switch user-auth   Switch back with full context restored
-/bt update          Save progress
-/bt done            Push, open PR, mark complete
-/bt pause           Stash WIP and park the topic
+/bt create              Start a new feature topic
+/bt list                See all topics
+/bt switch user-auth    Switch back with full context restored
+/bt update              Save progress
+/bt done                Push, open PR, mark complete
+/bt pause               Stash WIP and park the topic
 ```
 
 ---
@@ -169,8 +216,12 @@ flowchart LR
 balloontopic/
 ├── SKILL.md                 # Agent instructions (core of the project)
 ├── reference.md             # Topic JSON schema
+├── docs/
+│   └── WHY.md               # Why I built BalloonTopic
+├── assets/                  # README screenshots & social preview
 ├── scripts/
-│   └── bt.sh                # CLI helper: init, list, show, search
+│   ├── bt.sh                # CLI helper: init, list, show, search
+│   └── generate_assets.py   # Regenerate README screenshots
 ├── examples/
 │   └── sample-topic.json    # Example topic file
 ├── README.md
@@ -241,6 +292,12 @@ Yes. Install the skill once globally. Each project gets its own `.balloontopic/`
 **What if I have 10 features in flight?**
 Run `/bt list` or `bt.sh list`, then `/bt switch <id>`. Each switch restores that topic's full context.
 
+**How do I regenerate README screenshots?**
+```bash
+pip3 install pillow
+python3 scripts/generate_assets.py
+```
+
 ---
 
 ## Contributing
@@ -253,7 +310,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and feature ideas welcome.
 
 **Radhakishan Jangid** — [GitHub](https://github.com/radhakishan404) · [Website](https://radhakishan404.is-a.dev/)
 
-Building practical tools for real-world development — SSHipIt, MacEdits, notch-prompter, and now BalloonTopic.
+Building practical tools for real-world development — [SSHipIt](https://github.com/radhakishan404/sshipit), [MacEdits](https://github.com/radhakishan404/MacEdits), [notch-prompter](https://github.com/radhakishan404/notch-prompter), and now BalloonTopic.
 
 ---
 

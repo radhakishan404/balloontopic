@@ -31,6 +31,13 @@ Thanks for helping improve BalloonTopic.
    bash scripts/bt.sh list
    ```
 
+5. To regenerate README screenshots after UI changes:
+
+   ```bash
+   pip3 install pillow
+   python3 scripts/generate_assets.py
+   ```
+
 ## Pull request guidelines
 
 - Keep changes focused and small
