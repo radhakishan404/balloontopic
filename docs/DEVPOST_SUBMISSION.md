@@ -261,7 +261,7 @@ https://balloontopic-drift-guard.vercel.app
 
 **Public YouTube demo**
 
-TODO — required.
+https://youtu.be/-LeFw5UdYnY
 
 ## Demo video plan
 
