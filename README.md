@@ -336,6 +336,36 @@ Requires `python3` (standard library only — no pip packages). Live analysis us
 the OpenAI Responses API and defaults to `gpt-5.6`. Set `BALLOONTOPIC_MODEL` to
 override the model.
 
+### Supported platforms
+
+- macOS
+- Linux
+- Windows through WSL or Git Bash
+
+BalloonTopic requires Git, Bash, and Python 3. The Drift Guard Python CLI itself
+uses only the standard library.
+
+### Judge testing
+
+The complete drift scenario runs without an account, build step, backend, or API
+key:
+
+```bash
+git clone https://github.com/radhakishan404/balloontopic.git
+cd balloontopic
+python3 scripts/run_demo.py
+```
+
+The demo creates a temporary repository, captures a payment feature, changes a
+shared identity contract on `main`, and verifies that `bt resume` blocks the
+stale context with exact Git evidence.
+
+Run the automated tests with:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
 ---
 
 ## Supported tools
@@ -358,6 +388,29 @@ override the model.
 - **Zero backend** — no accounts or hosted database; API keys stay in your environment
 - **Evidence before confidence** — drift reports cite Git files and commits
 - **Human attention stays visible** — important boundaries are not buried in generated code
+
+---
+
+## How Codex and GPT-5.6 were used
+
+Codex was the primary implementation partner for the Build Week extension. It
+helped scope the smallest useful product, preserve the pre-hackathon `v0.2.0`
+baseline, design the base-branch drift model, implement the Python CLI, diagnose
+the cross-branch test fixture, create the interactive product page, review the
+desktop and mobile experience, and complete the Vercel and GitHub workflows.
+
+GPT-5.6 is part of the product itself. Drift Guard calls the OpenAI Responses API
+with strict Structured Output schemas to:
+
+- Turn bounded topic and Git evidence into a context capsule
+- Identify stale assumptions after repository changes
+- Explain architectural consequences with cited file evidence
+- Separate routine agent context from decisions requiring human review
+
+The Build Week work is auditable through the commits after the
+[`v0.2.0`](https://github.com/radhakishan404/balloontopic/releases/tag/v0.2.0)
+tag and the merged [Build Week pull request](https://github.com/radhakishan404/balloontopic/pull/1).
+See [docs/BUILD_WEEK.md](docs/BUILD_WEEK.md) for the complete before/after record.
 
 ---
 
