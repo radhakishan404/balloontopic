@@ -38,6 +38,24 @@ Each topic is stored at `.balloontopic/topics/<id>.json`.
     "status": "open",
     "reviewers": ["teammate1"],
     "created_at": "2025-06-01T14:00:00Z"
+  },
+  "capsule": {
+    "version": 1,
+    "captured_at": "2026-07-16T10:00:00Z",
+    "generated_by": "gpt-5.6",
+    "head_sha": "4d3f09a...",
+    "base_sha": "19a8d71...",
+    "branch": "feature/user-auth",
+    "summary": "JWT authentication is implemented through login and middleware.",
+    "completed": ["Created login endpoint", "Added JWT middleware"],
+    "next_actions": ["Add refresh-token integration coverage"],
+    "key_files": ["services/auth/login.ts"],
+    "decisions": ["Access tokens expire after 15 minutes"],
+    "assumptions": ["The shared User ID remains an integer"],
+    "must_understand": ["Refresh-token rotation is a security boundary"],
+    "infrastructure": ["AUTH_JWT_SECRET is required in staging"],
+    "verification": ["npm test -- auth"],
+    "risk_files": ["services/shared/user.ts"]
   }
 }
 ```
@@ -60,6 +78,24 @@ Each topic is stored at `.balloontopic/topics/<id>.json`.
 | `notes` | string | no | Technical notes, decisions, gotchas |
 | `deploy_notes` | string | no | How to deploy, env vars needed, order of operations |
 | `pr` | object\|null | no | PR details once created |
+| `capsule` | object\|null | no | Drift-aware GPT-5.6 handoff with captured Git SHAs |
+
+## Context Capsule
+
+`bt capture` stores a capsule inside the topic. The capsule is not a replacement
+for Git history. It records the Git evidence boundary and adds a structured
+explanation of:
+
+- Completed work and next actions
+- Important files and decisions
+- Assumptions that could become stale
+- Shared infrastructure and risky files
+- What a developer should understand personally
+- Commands that verify the feature
+
+`bt resume` compares `head_sha` and `base_sha` with the current repository. This
+lets it detect both changes made directly on the feature branch and changes made
+to the base branch while the topic was paused.
 
 ## Active Topic File
 

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BalloonTopic Drift Guard creates persistent, drift-aware feature context for developers working with AI coding agents."
+    />
+    <meta name="theme-color" content="#edf3f4" />
+    <meta property="og:title" content="BalloonTopic Drift Guard" />
+    <meta
+      property="og:description"
+      content="Switch features without losing context—or trusting stale AI memory."
+    />
+    <title>BalloonTopic Drift Guard</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="BalloonTopic home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="balloon"></span>
+          <span class="string"></span>
+        </span>
+        <span>BalloonTopic</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#build-week">Build Week</a>
+        <a
+          class="nav-action"
+          href="https://github.com/radhakishan404/balloontopic"
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="live-dot"></span>
+            OpenAI Build Week · Developer Tools
+          </div>
+          <h1>
+            Your AI remembers the feature.
+            <span>Drift Guard checks if it is still true.</span>
+          </h1>
+          <p class="hero-lede">
+            BalloonTopic gives every branch a durable context capsule. When you return,
+            GPT-5.6 compares that memory with current Git history and surfaces stale
+            assumptions before your coding agent continues.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#demo">Run the 30-second demo</a>
+            <a
+              class="button button-secondary"
+              href="https://github.com/radhakishan404/balloontopic#quick-start"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Install locally
+            </a>
+          </div>
+          <dl class="hero-facts">
+            <div>
+              <dt>Storage</dt>
+              <dd>Local JSON</dd>
+            </div>
+            <div>
+              <dt>Evidence</dt>
+              <dd>Git history</dd>
+            </div>
+            <div>
+              <dt>Reasoning</dt>
+              <dd>GPT-5.6</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="recorder-shell" id="demo">
+          <div class="recorder-label">
+            <span>Flight recorder</span>
+            <span class="recorder-status"><i></i> topic/payment-retry</span>
+          </div>
+          <div class="stage-switcher" role="tablist" aria-label="Drift Guard demonstration">
+            <button
+              class="stage-button"
+              id="stage-capture"
+              role="tab"
+              aria-selected="false"
+              aria-controls="terminal-output"
+              data-stage="capture"
+            >
+              <span>01</span> Capture
+            </button>
+            <button
+              class="stage-button"
+              id="stage-change"
+              role="tab"
+              aria-selected="false"
+              aria-controls="terminal-output"
+              data-stage="change"
+            >
+              <span>02</span> Shared change
+            </button>
+            <button
+              class="stage-button is-active"
+              id="stage-resume"
+              role="tab"
+              aria-selected="true"
+              aria-controls="terminal-output"
+              data-stage="resume"
+            >
+              <span>03</span> Resume
+            </button>
+          </div>
+          <div
+            class="terminal"
+            id="terminal-output"
+            role="tabpanel"
+            aria-live="polite"
+            aria-labelledby="stage-resume"
+          >
+            <div class="terminal-topbar">
+              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span>~/company-app · feature/payment-retry</span>
+              <span>zsh</span>
+            </div>
+            <div class="terminal-body" data-terminal-body></div>
+          </div>
+          <p class="demo-hint">
+            Select each stage to see how static feature memory becomes a safe handoff.
+          </p>
+        </div>
+      </section>
+
+      <section class="problem-strip" aria-label="The problem">
+        <p>Git isolates code.</p>
+        <span aria-hidden="true">→</span>
+        <p>AI chats isolate memory.</p>
+        <span aria-hidden="true">→</span>
+        <p class="problem-answer">BalloonTopic reconnects them.</p>
+      </section>
+
+      <section class="section flow-section" id="how-it-works">
+        <div class="section-intro">
+          <p class="section-kicker">A small tool for a recurring interruption</p>
+          <h2>Three commands. No new project-management system.</h2>
+          <p>
+            BalloonTopic stays beside Git instead of replacing it. The capsule is an
+            explanation layer; commits and files remain the source of truth.
+          </p>
+        </div>
+
+        <div class="command-list">
+          <article class="command-row">
+            <code>bt capture</code>
+            <div>
+              <h3>Leave a reliable handoff</h3>
+              <p>
+                GPT-5.6 condenses the current diff, recent commits, TODOs, key files,
+                assumptions, infrastructure, and verification commands.
+              </p>
+            </div>
+            <span class="command-state">Saves capsule</span>
+          </article>
+          <article class="command-row">
+            <code>bt resume</code>
+            <div>
+              <h3>Check whether memory aged</h3>
+              <p>
+                Compares captured branch and base SHAs with current Git history, then
+                highlights shared files or contracts that changed while you were away.
+              </p>
+            </div>
+            <span class="command-state signal">Detects drift</span>
+          </article>
+          <article class="command-row">
+            <code>bt explain</code>
+            <div>
+              <h3>Understand only what matters</h3>
+              <p>
+                Produces a feature-scoped briefing: data flow, system boundaries,
+                failure modes, human-owned decisions, and the files worth reading.
+              </p>
+            </div>
+            <span class="command-state">Builds understanding</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section attention-section">
+        <div class="attention-copy">
+          <p class="section-kicker">AI without architectural blindness</p>
+          <h2>The agent can write the code. You should still see the decisions.</h2>
+          <p>
+            Drift Guard separates routine implementation context from the details that
+            deserve human attention: shared contracts, migrations, security boundaries,
+            deployment configuration, and unverifiable assumptions.
+          </p>
+        </div>
+
+        <div class="attention-report">
+          <div class="report-header">
+            <span>Human attention report</span>
+            <span class="report-badge">2 checks</span>
+          </div>
+          <ol>
+            <li>
+              <span class="report-index">A</span>
+              <div>
+                <strong>User IDs changed from integer to UUID</strong>
+                <p>
+                  The payment retry payload still assumes an integer. Read
+                  <code>shared/user_schema.py</code>.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="report-index">B</span>
+              <div>
+                <strong>Retry operations must stay idempotent</strong>
+                <p>
+                  Generated retry logic needs a stable operation key before it is safe to
+                  deploy.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <div class="report-footer">
+            Recommended next action
+            <strong>Review the shared schema before continuing.</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section build-week-section" id="build-week">
+        <div class="section-intro">
+          <p class="section-kicker">A clearly separated Build Week extension</p>
+          <h2>Persistent memory existed. Drift-aware memory is new.</h2>
+        </div>
+        <div class="release-comparison">
+          <article>
+            <div class="release-label">Before Build Week</div>
+            <h3>BalloonTopic v0.2.0</h3>
+            <ul>
+              <li>Local topic files</li>
+              <li>Branch and PR context</li>
+              <li>Progress, TODOs, and deploy notes</li>
+              <li>Manual agent-maintained summaries</li>
+            </ul>
+            <a
+              href="https://github.com/radhakishan404/balloontopic/releases/tag/v0.2.0"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View preserved baseline ↗
+            </a>
+          </article>
+          <article class="release-new">
+            <div class="release-label">Built for OpenAI Build Week</div>
+            <h3>Drift Guard</h3>
+            <ul>
+              <li>GPT-5.6 structured context capsules</li>
+              <li>Base-branch and feature drift detection</li>
+              <li>Evidence-backed resume reports</li>
+              <li>Feature-scoped architecture briefings</li>
+            </ul>
+            <a
+              href="https://github.com/radhakishan404/balloontopic"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Inspect the implementation ↗
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section class="install-section">
+        <div>
+          <p class="section-kicker">Local-first by design</p>
+          <h2>Try it in any Git repository.</h2>
+          <p>
+            Use GPT-5.6 with your OpenAI API key, or run the deterministic demo mode
+            without one.
+          </p>
+        </div>
+        <div class="install-command">
+          <div>
+            <span>Terminal</span>
+            <button type="button" data-copy-command aria-label="Copy install command">
+              Copy
+            </button>
+          </div>
+          <code data-command>python3 scripts/run_demo.py</code>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="brand footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="balloon"></span>
+          <span class="string"></span>
+        </span>
+        <span>BalloonTopic Drift Guard</span>
+      </div>
+      <p>Built by Radhakishan Jangid for OpenAI Build Week 2026.</p>
+      <a
+        href="https://github.com/radhakishan404/balloontopic"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Source on GitHub ↗
+      </a>
+    </footer>
+  </body>
+</html>

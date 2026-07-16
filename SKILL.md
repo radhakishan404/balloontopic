@@ -4,13 +4,16 @@ description: >-
   Manage persistent feature/bug contexts across branches. Use when the user says
   /balloontopic, balloon topic, bt create, bt switch, bt list, bt done, wants to
   switch between features, resume a previous feature, track feature progress
-  across sessions, or mentions context switching between multiple work items.
+  across sessions, detect stale feature context, understand repository drift,
+  or mentions context switching between multiple work items.
 ---
 # BalloonTopic
 
 Persistent context manager for multi-feature development. Each "topic" is a
 JSON file that remembers branch, progress, key files, PR info, and deploy
 details so the agent never loses context when switching between work items.
+Drift Guard can use GPT-5.6 to capture a structured handoff, compare it with
+later Git history, and identify assumptions that may no longer be safe.
 
 ## Storage Layout
 
@@ -32,6 +35,9 @@ Parse the user's intent and run the matching workflow below.
 | `/balloontopic done` or `/bt done` | **Complete** topic — push, create PR |
 | `/balloontopic pause` or `/bt pause` | **Pause** current topic, stash WIP |
 | `/balloontopic delete <name>` | **Delete** a topic |
+| `/balloontopic capture` or `/bt capture` | **Capture** a GPT-5.6 context capsule |
+| `/balloontopic resume <name>` or `/bt resume` | **Resume** with repository drift analysis |
+| `/balloontopic explain` or `/bt explain` | **Explain** relevant architecture and human decisions |
 | `/balloontopic` (no subcommand) | Show current topic or list all if none active |
 
 ## Workflow: Create
@@ -164,6 +170,60 @@ file changes), proactively suggest updating the topic. Don't wait for the user.
 4. Clear `active.json` (set `active_topic_id` to `null`).
 5. Optionally switch to default branch.
 
+## Workflow: Capture
+
+Use this before leaving a feature, after completing meaningful work, or when the
+user asks for a reliable handoff:
+
+```bash
+bash <skill-dir>/scripts/bt.sh capture [topic-id]
+```
+
+1. Read the topic and current Git evidence.
+2. Capture branch and base SHAs, changed files, recent commits, decisions,
+   assumptions, shared infrastructure, verification, and human-attention items.
+3. Store the result under the topic's `capsule` field.
+4. Present the compact handoff to the user.
+
+`OPENAI_API_KEY` enables GPT-5.6 analysis. For a deterministic local walkthrough:
+
+```bash
+bash <skill-dir>/scripts/bt.sh capture [topic-id] --demo
+```
+
+## Workflow: Resume with Drift Guard
+
+Use this when returning to a saved topic:
+
+```bash
+bash <skill-dir>/scripts/bt.sh resume <topic-id>
+```
+
+1. Read the saved capsule.
+2. Compare its captured feature and base SHAs with current Git refs.
+3. Identify changed files, direct overlaps, risky shared infrastructure, and
+   stale assumptions.
+4. Present:
+   - Drift status: `clear`, `review`, or `blocked`
+   - Exact Git evidence
+   - What the developer must understand
+   - The safest next action
+   - Verification commands
+5. Do not silently continue implementation when the report is `blocked`.
+
+## Workflow: Explain Relevant Architecture
+
+Use this when the user wants to understand what matters without reading the
+entire repository:
+
+```bash
+bash <skill-dir>/scripts/bt.sh explain [topic-id]
+```
+
+The explanation must stay scoped to the saved feature and cover data flow,
+system boundaries, human-owned decisions, failure modes, and a small list of
+files worth reading. Avoid generic repository summaries.
+
 ## Workflow: Delete
 
 1. Confirm with the user.
@@ -196,7 +256,8 @@ For listing and querying topics, use the helper script:
 bash <skill-dir>/scripts/bt.sh <subcommand> [args]
 ```
 
-Subcommands: `init`, `list`, `show <id>`, `active`.
+Subcommands: `init`, `create`, `list`, `show`, `active`, `set-active`, `search`,
+`capture`, `resume`, and `explain`.
 The script reads `.balloontopic/` in the current working directory.
 
 ## Important Rules
@@ -207,3 +268,6 @@ The script reads `.balloontopic/` in the current working directory.
 - **PR details are precious**: once a PR is created, always preserve its URL/number.
 - **Be proactive**: after completing work, suggest updating the topic.
 - **Context is king**: when switching topics, always present the full context summary.
+- **Git is evidence**: capsule text explains Git history; it never replaces it.
+- **Name uncertainty**: do not invent conflicts when the available diff is inconclusive.
+- **Stop on blocked drift**: ask the user to review the cited boundary before coding onward.
