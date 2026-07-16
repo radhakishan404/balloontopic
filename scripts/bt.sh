@@ -197,6 +197,9 @@ Commands:
   active                       Show currently active topic
   set-active <id>              Set the active topic
   search <query>               Search topics by keyword
+  capture [id] [--demo]        Save a GPT-5.6 context capsule
+  resume [id] [--demo]         Detect repository drift before continuing
+  explain [id] [--demo]        Explain relevant architecture and risks
 
 EOF
 }
@@ -209,5 +212,9 @@ case "${1:-}" in
   active)     cmd_active ;;
   set-active) shift; cmd_set_active "$1" ;;
   search)     shift; cmd_search "$1" ;;
+  capture|resume|explain)
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    python3 "$SCRIPT_DIR/bt.py" "$@"
+    ;;
   *)          usage ;;
 esac

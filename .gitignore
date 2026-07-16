@@ -5,6 +5,8 @@ Thumbs.db
 *~
 .idea/
 .vscode/
+__pycache__/
+*.pyc
 
 # Local topic data (created inside projects that use BalloonTopic)
 .balloontopic/
