@@ -19,6 +19,10 @@
   Works with <strong>Cursor</strong> · <strong>Claude Code</strong> · <strong>Codex</strong>
 </p>
 
+<p align="center">
+  <a href="https://balloontopic-drift-guard.vercel.app"><strong>View the Drift Guard product demo →</strong></a>
+</p>
+
 ---
 
 BalloonTopic saves each feature or bug as a **topic** — a local JSON file with branch, progress, key files, deploy notes, and PR details. When you switch back, your agent reads the topic and picks up exactly where you left off.

@@ -4,6 +4,8 @@
 
 **Developer Tools**
 
+**Product page:** [balloontopic-drift-guard.vercel.app](https://balloontopic-drift-guard.vercel.app)
+
 ## One-line pitch
 
 Switch features without losing context—or trusting stale AI memory.
